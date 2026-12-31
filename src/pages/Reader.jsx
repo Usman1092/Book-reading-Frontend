@@ -458,7 +458,7 @@ const MIN_SCALE = 0.6;
 const MAX_SCALE = 2.4;
 
 export default function Reader() {
-  const isBlack = useScreenshotGuard();
+  const { isBlack, hideBlack } = useScreenshotGuard();
   const { id } = useParams();
   const { user } = useAuth();
 
@@ -586,25 +586,31 @@ export default function Reader() {
   return (
     //<div className={`reader-page ${dark? 'dark' : ''}`}>
     <div className="reader-page" style={{ userSelect: 'none', WebkitUserSelect: 'none' }}>
-        {isBlack && (
-      <div
-        style={{
-          position: 'fixed',
-          inset: 0,
-          background: '#000',
-          color: '#fff',
-          zIndex: 999999,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '20px',
-          textAlign: 'center',
-          padding: '20px',
-        }}
-      >
-        Screenshot is not allowed
-      </div>
-    )}
+      {isBlack && (
+  <div
+    onClick={hideBlack}
+    style={{
+      position: 'fixed',
+      inset: 0,
+      background: '#000',
+      color: '#fff',
+      zIndex: 999999,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: '20px',
+      textAlign: 'center',
+      padding: '20px',
+      cursor: 'pointer',
+    }}
+  >
+    <div>Screenshot is not allowed</div>
+    <div style={{ fontSize: '14px', marginTop: '10px', opacity: 0.7 }}>
+      Book par wapas janay ke liye yahan click karo
+    </div>
+  </div>
+)}
       <div className="reader-topbar">
         <div><Link to={`/books/${id}`} className="reader-back">← Back to details</Link><div className="reader-topbar-title">{book?.title}</div></div>
         <div className="reader-toolbar">
