@@ -119,3 +119,20 @@
   .reader-topbar { padding: var(--space-2) var(--space-3); }
   .reader-topbar-title { max-width: 160px; font-size: 0.9rem; }
 }
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  body::after {
+    content: "Printing is not allowed";
+    visibility: visible;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+}
