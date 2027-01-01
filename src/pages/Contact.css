@@ -1,0 +1,87 @@
+/* src/pages/Contact.css */
+.contact-page {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.contact-card {
+  width: 100%;
+  max-width: 560px;
+}
+
+.contact-title {
+  font-family: 'Fraunces', serif;
+  margin-bottom: 8px;
+}
+
+.contact-text {
+  font-family: 'Work Sans', sans-serif;
+  opacity: 0.8;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid #333;
+  outline-offset: 1px;
+}
+
+.contact-btn {
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-status {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.contact-status.success {
+  background: #e6f4ea;
+  color: #14532d;
+}
+
+.contact-status.error {
+  background: #fde8e8;
+  color: #7f1d1d;
+}
